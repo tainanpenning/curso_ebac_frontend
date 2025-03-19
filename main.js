@@ -1,43 +1,57 @@
-document.addEventListener("DOMContentLoaded", function(){
-    const avatar = document.querySelector("#avatar");
-    const name = document.querySelector("#name");
-    const userName = document.querySelector("#username");
-    const bio = document.querySelector("#bio")
-    const repository = document.querySelector("#repository-number");
-    const followers = document.querySelector("#followers-number");
-    const following = document.querySelector("#following-number");
-    const profileLink = document.querySelector("#github-link");
+function ComputerComponent(brand, type, model, price){
+    this.brand = brand;
+    this.type = type;
+    this.model = model;
+    let _price = price;
+    
+    this.getPrice = function(){
+        return _price;
+    }
+    
+    this.setPrice = function(val){
+        if (typeof val === "number"){
+            _price = val;
+        }
+    }
+}
 
+function NewComputerComponent(brand, type, model, price){
+    ComputerComponent.call(this, brand, type, model, price);
 
-    fetch("https://api.github.com/users/tainanpenning")
-        .then(function(response){
-            return response.json();
-        })
-            .then(function(json){
-                avatar.src = json.avatar_url;
-                name.innerText = json.name;
-                userName.innerText = json.login;
-                bio.innerText = json.bio;
-                repository.innerText = json.public_repos;
-                followers.innerText = json.followers;
-                following.innerText = json.following;
-                profileLink.href = json.html_url;
-            })
+    this.showInfo = function(){
+        console.log("Marca: " + this.brand);
+        console.log("Tipo: " + this.type);
+        console.log("Modelo: " + this.model);
+        console.log("Preço: R$" + this.getPrice() + ",00");
+        console.log("===============================");
+    }
+}
 
-            // Adicionando uma tela de erro só para fazer uma graça :)
+function UsedComputerComponent(brand, type, model, price){
+    ComputerComponent.call(this, brand, type, model, price);
+    
+    this.adjustedPrice = function(){
+        const usedPrice = this.getPrice() * 0.85;
+        this.setPrice(usedPrice);
 
-                .catch(function(error){
-                    const errorScreen = document.createElement("div");
+        return Math.round(usedPrice);
+    }
 
-                    errorScreen.style.position = "fixed";
-                    errorScreen.style.top = "0";
-                    errorScreen.style.left = "0";
-                    errorScreen.style.width = "100vw";
-                    errorScreen.style.height = "100vh";
-                    errorScreen.style.backgroundImage = "url('images/HTML-404-Typed-Message.png')";
-                    errorScreen.style.backgroundSize = "cover";
-                    errorScreen.style.backgroundPosition = "center";
+    this.showInfo = function(){
+        console.log("Marca: " + this.brand);
+        console.log("Tipo: " + this.type);
+        console.log("Modelo: " + this.model);
+        console.log("Preço: R$" + this.adjustedPrice() + ",00");
+        console.log("===============================");
+    }
+}
 
-                    document.body.appendChild(errorScreen);
-                })
-})
+const product1 = new NewComputerComponent("ASUS", "Placa-Mãe", "A520m PLUS II", 630);
+const product2 = new NewComputerComponent("ASUS", "GPU", "RX 6600 Dual v3", 1949);
+const product3 = new UsedComputerComponent("ASUS", "Placa-Mãe", "A520m PLUS II", 630);
+const product4 = new UsedComputerComponent("ASUS", "GPU", "RX 6600 Dual v3", 1949);
+
+product1.showInfo();
+product2.showInfo();
+product3.showInfo();
+product4.showInfo();
